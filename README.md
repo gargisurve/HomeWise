@@ -1,135 +1,132 @@
-# HomeWise — Smart Expiry & Wastage Tracker
+# HomeWise — An ML-Based hHousehold Product Expiry Monitoring & Wastage Risk Prediction System.
 
-HomeWise is a machine learning-based web application designed to help households manage product expiry dates and reduce avoidable wastage.
+HomeWise is a web-based household product management system designed to help users keep track of product expiry dates, receive timely email reminders, and reduce avoidable household wastage.
 
-The system allows users to maintain records of household products across categories such as food and beverages, skincare, cosmetics, medicines, household cleaning, personal care, baby care, and pet care.
+The system addresses a common problem in households: products are often forgotten not because they are no longer needed, but because their expiry information and physical presence gradually disappear from everyday attention.
 
-HomeWise combines product expiry tracking with an XGBoost classification model to estimate wastage risk, helping users identify products that may require timely attention.
+HomeWise combines centralized product tracking, automated email notifications, monthly usage and wastage reports, and machine learning-based wastage risk classification to help households manage their products more effectively.
 
 **Track Smart. Use in Time. Waste Less.**
 
 ## Problem Statement
 
-Households purchase products with varying expiry dates, storage requirements, and usage patterns. Without an organized tracking mechanism, products may remain unused until they expire or become unsuitable for use.
+Household products often go unused and eventually expire due to a combination of everyday circumstances:
 
-HomeWise addresses this problem through a centralized product tracking system supported by machine learning-based wastage risk classification.
+- **Expiry information gets discarded:** Expiry dates are frequently printed on outer packaging or boxes that may be thrown away after a product is opened, making it difficult to recall the product's expiry date later.
+- **Printed dates become unreadable:** Dates printed or inked directly onto product containers may fade, smudge, or become difficult to read over time.
+- **Products become out of sight:** Items stored inside closed cabinets, drawers, refrigerators, storage boxes, or other enclosed spaces can easily be forgotten. When products are no longer visible during everyday routines, their presence and approaching expiry dates may go unnoticed.
+- **Lack of centralized tracking:** Households generally do not have a single place to monitor the expiry dates of products belonging to different categories.
+- **Missed consumption opportunities:** Without timely reminders, products that could have been used before expiry may eventually go to waste.
+
+HomeWise addresses these challenges through a centralized digital inventory that maintains product information independently of physical packaging and provides automated reminders before expiry.
 
 ## Objectives
 
-- Provide a centralized platform for recording household products.
-- Monitor product purchase and expiry dates.
+- Maintain a centralized record of household products and their expiry dates.
+- Reduce dependence on physical packaging and printed expiry information.
+- Help users keep track of products stored in enclosed or less frequently accessed spaces.
+- Send automated email reminders before products expire.
+- Generate monthly email reports summarizing household product usage and wastage.
 - Estimate product wastage risk using machine learning.
-- Classify products into Low, Medium, and High risk categories.
-- Help users identify products that require timely attention.
-- Encourage responsible household consumption and reduce avoidable wastage.
+- Encourage timely product consumption and responsible household management.
 
 ## Key Features
 
 ### 1. Household Product Management
-- Maintain records of household products.
-- Organize products across multiple categories.
-- Store relevant product, purchase, expiry, and storage information.
 
-### 2. Expiry Tracking
-- Calculate days remaining until product expiry.
-- Monitor products approaching their expiry dates.
-- Provide a structured overview of household inventory.
+- User registration, authentication, and individual profiles.
+- Record products across multiple household categories.
+- Store product names, categories, quantities, purchase dates, expiry dates, and storage conditions.
+- Maintain product records in a centralized database.
+- Organize household inventory for easier monitoring.
 
-### 3. Machine Learning-Based Wastage Risk Prediction
-- Uses an XGBoost classification model.
-- Estimates wastage risk across three categories: Low, Medium, and High.
-- Uses product and household-related attributes for classification.
+### 2. Expiry Date Tracking
 
-### 4. Risk Monitoring
-- Helps identify products with elevated wastage risk.
-- Supports prioritization of products requiring attention.
-- Combines expiry information with ML-based risk estimates.
+- Maintain digital records of product expiry dates.
+- Calculate the number of days remaining until expiry.
+- Identify products approaching their expiry dates.
+- Reduce dependence on dates printed on physical packaging.
+- Help users monitor products that may otherwise remain forgotten in storage.
 
-### 5. User Interface
-- Web-based application developed using Flask.
-- MySQL database for persistent data storage.
-- Household-oriented interface for managing and monitoring products.
+### 3. Automated Email Reminders
+
+- Send email notifications before registered products reach their expiry dates.
+- Alert users about products that require timely attention.
+- Help users plan consumption before products expire.
+- Reduce the possibility of overlooking products stored away from everyday view.
+
+### 4. Monthly Household Reports
+
+- Generate periodic email summaries of household product records.
+- Provide an overview of products consumed and products wasted.
+- Summarize household inventory and expiry-related activity.
+- Help users review their consumption and wastage patterns over time.
+
+### 5. Machine Learning-Based Wastage Risk Prediction
+
+- Uses an XGBoost classification model to estimate product wastage risk.
+- Classifies products into Low, Medium, and High risk categories.
+- Considers relevant product, household, quantity, and expiry-related attributes.
+- Supports early identification of products that may require attention.
+
+### 6. Household Inventory Monitoring
+
+- Provides a consolidated view of recorded products.
+- Helps users identify products that are approaching expiry.
+- Combines expiry tracking and ML-based risk classification to support better inventory management.
 
 ## Machine Learning Methodology
 
-The machine learning component uses supervised classification to estimate household product wastage risk.
+HomeWise incorporates supervised machine learning to estimate the likelihood of household products being wasted.
 
 The workflow includes:
 
-1. **Dataset Generation:** Created a synthetic dataset containing 5,000 household product records.
-2. **Data Preprocessing:** Prepared categorical and numerical features for model development.
-3. **Exploratory Data Analysis:** Examined feature distributions, relationships, and wastage risk patterns.
-4. **Model Development:** Trained and compared Logistic Regression, Decision Tree, Random Forest, and XGBoost classifiers.
-5. **Model Evaluation:** Compared models using classification metrics, including accuracy and F1-score.
-6. **Model Selection:** Selected XGBoost as the final classification model.
-
-## Model Performance
-
-The XGBoost classifier achieved the following results on the synthetic dataset:
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 91.10% |
-| Weighted F1-score | 91.12% |
-
-The model predicts three wastage risk categories:
-
-- Low Risk
-- Medium Risk
-- High Risk
-
-**Note:** These results were obtained using synthetic data and do not establish real-world predictive performance. Independent validation using representative household usage data is required before practical deployment.
+1. **Data Preparation:** Organizing product, household, storage, quantity, and expiry-related attributes.
+2. **Exploratory Data Analysis:** Examining feature distributions, relationships, and wastage patterns.
+3. **Feature Processing:** Preparing numerical and categorical variables for model training.
+4. **Model Development:** Training and comparing Logistic Regression, Decision Tree, Random Forest, and XGBoost classifiers.
+5. **Model Evaluation:** Comparing classification performance using accuracy, F1-score, and other evaluation metrics.
+6. **Model Selection:** Selecting XGBoost as the final classification model based on the comparative evaluation.
+7. **Application Integration:** Integrating the trained model into the web application to estimate product wastage risk.
 
 ## Technology Stack
 
 - **Python** — Application development and machine learning.
 - **Flask** — Web application framework.
-- **MySQL** — Database management.
-- **Pandas & NumPy** — Data manipulation and preprocessing.
-- **Scikit-learn** — Machine learning and model evaluation.
+- **MySQL** — Database management and product record storage.
 - **XGBoost** — Wastage risk classification.
+- **Scikit-learn** — Model development and evaluation.
+- **Pandas & NumPy** — Data manipulation and preprocessing.
 - **Matplotlib & Seaborn** — Exploratory data analysis and visualization.
-- **Google Colab** — Model development and experimentation.
-
-## Dataset
-
-The project uses a synthetic dataset containing 5,000 household product records for machine learning development and evaluation.
-
-The dataset includes attributes related to:
-
-- Household and product information.
-- Product categories.
-- Storage conditions.
-- Purchase and expiry dates.
-- Days since purchase and days to expiry.
-- Household composition.
-- Quantity purchased.
-- Wastage risk classification and outcome indicators.
-
-The synthetic dataset provides a controlled environment for model experimentation. Its limitations must be considered when interpreting model performance.
+- **HTML, CSS & JavaScript** — Web interface development.
+- **Google OAuth** — User authentication, where configured.
+- **Email Integration** — Automated expiry reminders and monthly reports.
 
 ## Societal Impact
 
-HomeWise aims to encourage responsible consumption and reduce avoidable household wastage and financial loss.
+HomeWise aims to address everyday household wastage through better product visibility, organized record-keeping, and timely communication.
 
-By combining expiry tracking with machine learning-based risk estimation, the system helps households organize product information, identify items requiring attention, and make more informed consumption decisions.
+By maintaining digital expiry records, users are less dependent on physical packaging and printed dates. Automated email reminders help bring forgotten products back to their attention, while monthly reports encourage awareness of household consumption and wastage patterns.
+
+The project demonstrates how web technologies and machine learning can be combined to promote more organized, conscious, and responsible household management.
 
 ## Limitations
 
-- The initial ML dataset is synthetic and may not fully represent real household consumption patterns.
-- Model performance depends on the quality and representativeness of training data.
-- Wastage risk estimates are classifications, not guarantees that a product will be wasted.
+- Wastage risk predictions depend on the quality and representativeness of the available training data.
 - Actual product usability and safety cannot be determined solely through expiry tracking or ML predictions.
-- Real-world validation is required to assess the model's effectiveness.
+- Email notifications depend on correct user email configuration and successful delivery.
+- Monthly consumption and wastage summaries depend on users maintaining accurate product status records.
+- Real-world model performance requires further validation using representative household data.
 
 ## Future Scope
 
 - Incorporate real-world household usage data to improve model generalization.
-- Evaluate model performance using independently collected datasets.
-- Improve personalized expiry notifications and reminders.
-- Introduce automated monthly household wastage reports.
-- Expand analytics to examine household consumption and wastage patterns.
-- Explore improved risk estimation using additional product and usage information.
+- Introduce more detailed consumption pattern analysis.
+- Improve reminder scheduling and notification customization.
+- Expand monthly reports with household-level wastage trends and summaries.
+- Introduce household sharing and collaborative inventory management.
+- Explore additional analytics for identifying recurring wastage patterns.
+- Improve model performance through continuous evaluation and data refinement.
 
 ## Author
 
